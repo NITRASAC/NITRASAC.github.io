@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="NITRASAC - Comércio de Químicos de alta pureza. Fornecedor confiável de Pólvora Negra, Nitrato de Potássio e Enxofre.">
+  <meta name="author" content="NITRASAC">
+  <title>NITRASAC · Comércio de Químicos</title>
+  
+  <!-- Preconnect & Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  
+  <style>
+    /* ---------- RESET & GLOBAL ---------- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --color-dark: #0c0c0c;
+      --color-charcoal: #1f1f1f;
+      --color-pure-black: #000000;
+      --color-offwhite: #fafaf8;
+      --color-stone: #e9e7e2;
+      --border-thick: 2px solid var(--color-dark);
+      --shadow-heavy: 8px 8px 0 rgba(0, 0, 0, 0.08);
+      --transition-default: all 0.2s ease-out;
+      
+      /* light theme (default) */
+      --bg-body: #fafaf8;
+      --text-primary: #0c0c0c;
+      --header-bg: #ffffff;
+      --card-bg: #ffffff;
+      --border-color: #1f1f1f;
+      --hero-bg: #f1efe8;
+      --footer-bg: #ffffff;
+      --form-bg: #fefcf8;
+      --input-bg: #fff;
+      --shadow-color: rgba(0,0,0,0.08);
+    }
+
+    body.dark-mode {
+      --bg-body: #121212;
+      --text-primary: #e0e0e0;
+      --header-bg: #1e1e1e;
+      --card-bg: #1c1c1c;
+      --border-color: #3a3a3a;
+      --hero-bg: #1a1a1a;
+      --footer-bg: #1e1e1e;
+      --form-bg: #242424;
+      --input-bg: #2c2c2c;
+      --shadow-color: rgba(255,255,255,0.03);
+      --color-pure-black: #f0f0f0; /* adjust for dark */
+      --color-dark: #e0e0e0;
+      --color-charcoal: #2a2a2a;
+    }
+
+    body.dark-mode {
+      color-scheme: dark;
+    }
+
+    body {
+      background-color: var(--bg-body);
+      color: var(--text-primary);
+      font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+      font-size: 1.2rem;
+      line-height: 1.5;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      border-top: 5px solid var(--color-pure-black);
+      border-bottom: 5px solid var(--color-pure-black);
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    /* ---------- TYPOGRAPHY & ELEMENTS ---------- */
+    h1, h2, h3, .btn, nav a, .logo-text p, .hero-sub, label, .btn-comprar, .btn-enviar {
+      font-family: 'Cinzel', 'Times New Roman', serif;
+    }
+
+    .section-title {
+      font-size: 2.6rem;
+      font-weight: 700;
+      text-align: center;
+      letter-spacing: 6px;
+      text-transform: uppercase;
+      margin-bottom: 3rem;
+      position: relative;
+      color: var(--text-primary);
+    }
+
+    .section-title::after {
+      content: "";
+      display: block;
+      width: 90px;
+      height: 2px;
+      background: var(--color-pure-black);
+      margin: 1rem auto 0;
+    }
+
+    /* ---------- HEADER ---------- */
+    header {
+      background: var(--header-bg);
+      border-bottom: 1px solid var(--border-color);
+      padding: 1.5rem 0 1rem;
+    }
+
+    .header-grid {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+    }
+
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 1.8rem;
+    }
+
+    .logo-img {
+      height: 72px;
+      width: auto;
+      filter: grayscale(1) contrast(1.2);
+      border-right: 1px solid #aaa;
+      padding-right: 1.5rem;
+      transition: filter 0.2s;
+    }
+
+    body.dark-mode .logo-img {
+      filter: grayscale(0.8) brightness(0.9);
+      border-right-color: #555;
+    }
+
+    .logo-text h1 {
+      font-weight: 800;
+      font-size: 2.8rem;
+      letter-spacing: 8px;
+      text-transform: uppercase;
+      color: var(--color-pure-black);
+      line-height: 1;
+    }
+
+    .logo-text p {
+      font-weight: 500;
+      font-size: 0.9rem;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      color: var(--text-primary);
+      margin-top: 6px;
+      opacity: 0.8;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 2.5rem;
+      border-left: 1px solid #bbb;
+      padding-left: 2.5rem;
+    }
+
+    body.dark-mode nav ul {
+      border-left-color: #555;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: var(--text-primary);
+      font-weight: 600;
+      font-size: 1.1rem;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      padding-bottom: 6px;
+      border-bottom: 2px solid transparent;
+      transition: var(--transition-default);
+    }
+
+    nav ul li a:hover {
+      border-bottom-color: var(--color-pure-black);
+    }
+
+    /* ---------- DARK MODE TOGGLE BUTTON ---------- */
+    .theme-toggle {
+      background: transparent;
+      border: 1.5px solid var(--border-color);
+      color: var(--text-primary);
+      font-size: 1.6rem;
+      width: 48px;
+      height: 48px;
+      border-radius: 0;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition-default);
+      margin-left: 0.5rem;
+    }
+
+    .theme-toggle:hover {
+      background: var(--color-pure-black);
+      color: var(--bg-body);
+      border-color: var(--color-pure-black);
+    }
+
+    body.dark-mode .theme-toggle:hover {
+      background: #f0f0f0;
+      color: #121212;
+    }
+
+    /* ---------- HERO SECTION ---------- */
+    .hero {
+      background: var(--hero-bg);
+      border-top: var(--border-thick);
+      border-bottom: var(--border-thick);
+      text-align: center;
+      padding: 4rem 0;
+      margin: 1rem 0 0;
+    }
+
+    .hero p {
+      font-size: 2.3rem;
+      font-style: italic;
+      max-width: 800px;
+      margin: 0 auto;
+      font-weight: 500;
+      letter-spacing: -0.3px;
+      color: var(--text-primary);
+    }
+
+    .hero-sub {
+      letter-spacing: 5px;
+      margin-top: 1.5rem;
+      font-size: 1rem;
+      border-top: 1px dashed var(--border-color);
+      display: inline-block;
+      padding-top: 1rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .hero-icons {
+      margin-top: 1.8rem;
+      font-size: 1.6rem;
+      color: var(--text-primary);
+      opacity: 0.7;
+    }
+
+    /* ---------- PRODUTOS GRID ---------- */
+    .produtos-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2.5rem;
+      margin: 2rem 0 1rem;
+    }
+
+    .produto-card {
+      background: var(--card-bg);
+      border: 2px solid var(--border-color);
+      box-shadow: 8px 8px 0 var(--shadow-color);
+      transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+      display: flex;
+      flex-direction: column;
+      text-align: center;
+    }
+
+    .produto-card:hover {
+      transform: translate(-4px, -4px);
+      box-shadow: 12px 12px 0 var(--shadow-color);
+      border-color: var(--color-pure-black);
+    }
+
+    .produto-imagem {
+      height: 230px;
+      background: #e3dfd7;
+      border-bottom: 2px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    body.dark-mode .produto-imagem {
+      background: #2a2a2a;
+    }
+
+    .produto-imagem img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: grayscale(0.95) contrast(1.05);
+      transition: filter 0.3s, transform 0.4s;
+    }
+
+    .produto-card:hover .produto-imagem img {
+      filter: grayscale(0.7) contrast(1.1);
+      transform: scale(1.02);
+    }
+
+    /* fallback elegante */
+    .img-fallback {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 100%;
+      background: #e8e4db;
+      color: #1f1f1f;
+    }
+
+    body.dark-mode .img-fallback {
+      background: #2e2e2e;
+      color: #ddd;
+    }
+
+    .img-fallback i {
+      font-size: 3.8rem;
+      margin-bottom: 10px;
+      color: #2c2c2c;
+      opacity: 0.8;
+    }
+
+    body.dark-mode .img-fallback i {
+      color: #ccc;
+    }
+
+    .img-fallback span {
+      font-family: 'Cinzel', serif;
+      font-size: 0.85rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      background: rgba(20, 20, 20, 0.05);
+      padding: 0.25rem 1rem;
+      border: 1px solid #3a3a3a;
+    }
+
+    .produto-card h3 {
+      font-family: 'Cinzel', serif;
+      font-size: 1.9rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      margin: 1.5rem 0 0.5rem;
+      padding: 0 0.8rem;
+      color: var(--text-primary);
+    }
+
+    .produto-card .desc {
+      font-size: 1.15rem;
+      margin: 0.3rem 1rem 1rem;
+      flex: 1;
+      font-style: italic;
+      color: var(--text-primary);
+      opacity: 0.9;
+    }
+
+    .preco-simbolo {
+      font-family: 'Cinzel', serif;
+      font-weight: 500;
+      margin-bottom: 0.5rem;
+      font-size: 1.2rem;
+      letter-spacing: 1px;
+      border-top: 1px dotted var(--border-color);
+      display: inline-block;
+      padding-top: 0.5rem;
+      width: 80%;
+      margin-left: auto;
+      margin-right: auto;
+      color: var(--text-primary);
+    }
+
+    /* NOVO: espaço para preço (não modifica texto base) */
+    .preco-valor {
+      font-family: 'Cinzel', serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      margin: 0.3rem 0 1rem;
+      color: var(--color-pure-black);
+      border-bottom: 1px dashed var(--border-color);
+      display: inline-block;
+      padding-bottom: 0.5rem;
+      width: 70%;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    body.dark-mode .preco-valor {
+      color: #f5f5f5;
+    }
+
+    .btn-comprar {
+      background: transparent;
+      border: 2px solid var(--color-pure-black);
+      border-left: none;
+      border-right: none;
+      color: var(--color-pure-black);
+      font-weight: 700;
+      font-size: 1.2rem;
+      text-transform: uppercase;
+      letter-spacing: 4px;
+      padding: 1rem 0.5rem;
+      cursor: pointer;
+      transition: var(--transition-default);
+      width: 100%;
+      margin-top: 0.5rem;
+      background: var(--card-bg);
+    }
+
+    .btn-comprar:hover {
+      background: var(--color-pure-black);
+      color: var(--bg-body);
+      border-color: var(--color-pure-black);
+    }
+
+    /* ---------- FORMULÁRIO ---------- */
+    .form-container {
+      background: var(--form-bg);
+      border: 2px double var(--border-color);
+      padding: 3rem 3.2rem;
+      box-shadow: 5px 5px 0 var(--shadow-color);
+      margin-top: 1rem;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.8rem 2rem;
+      margin-bottom: 1.6rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .form-group.full-width {
+      grid-column: span 2;
+    }
+
+    label {
+      font-family: 'Cinzel', serif;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      font-size: 0.85rem;
+      margin-bottom: 0.5rem;
+      color: var(--text-primary);
+    }
+
+    input, select, textarea {
+      background: var(--input-bg);
+      border: 1.5px solid var(--border-color);
+      padding: 0.9rem 1rem;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      border-radius: 0;
+      outline: none;
+      transition: border 0.15s, box-shadow 0.15s;
+      color: var(--text-primary);
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-width: 2px;
+      border-color: var(--color-pure-black);
+      box-shadow: 3px 3px 0 var(--shadow-color);
+    }
+
+    textarea {
+      min-height: 105px;
+      resize: vertical;
+    }
+
+    .btn-enviar {
+      background: var(--color-pure-black);
+      color: var(--bg-body);
+      border: 2px solid var(--color-pure-black);
+      font-family: 'Cinzel', serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 5px;
+      padding: 1rem 2rem;
+      margin-top: 1.5rem;
+      cursor: pointer;
+      width: 100%;
+      transition: 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .btn-enviar:hover:not(:disabled) {
+      background: var(--card-bg);
+      color: var(--color-pure-black);
+      box-shadow: 4px 4px 0 var(--shadow-color);
+    }
+
+    .btn-enviar:disabled {
+      opacity: 0.7;
+      cursor: not-allowed;
+    }
+
+    .mensagem-feedback {
+      margin-top: 1.5rem;
+      font-family: 'Cinzel', serif;
+      text-align: center;
+      font-weight: 500;
+      min-height: 3rem;
+      font-size: 1rem;
+      letter-spacing: 0.5px;
+      color: var(--text-primary);
+    }
+
+    /* ---------- FOOTER ---------- */
+    footer {
+      margin-top: auto;
+      border-top: 2px solid var(--border-color);
+      background: var(--footer-bg);
+      padding: 2rem 0;
+      text-align: center;
+    }
+
+    footer p {
+      font-family: 'Cinzel', serif;
+      letter-spacing: 2px;
+      font-size: 0.85rem;
+      color: var(--text-primary);
+    }
+
+    footer p:first-child {
+      font-weight: 700;
+      margin-bottom: 0.6rem;
+    }
+
+    .imperial-note {
+      font-family: 'Cinzel', serif;
+      font-size: 0.8rem;
+      letter-spacing: 2.5px;
+      margin-top: 2rem;
+      text-align: center;
+      opacity: 0.7;
+      color: var(--text-primary);
+    }
+
+    /* ---------- RESPONSIVE (mobile aprimorado) ---------- */
+    @media (max-width: 950px) {
+      .produtos-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 2rem;
+      }
+      .form-row {
+        grid-template-columns: 1fr;
+        gap: 1.2rem;
+      }
+      .form-group.full-width {
+        grid-column: span 1;
+      }
+    }
+
+    @media (max-width: 750px) {
+      .header-grid {
+        flex-direction: column;
+        text-align: center;
+      }
+      nav ul {
+        border-left: none;
+        padding-left: 0;
+        justify-content: center;
+        gap: 1.8rem;
+        flex-wrap: wrap;
+      }
+      .logo-area {
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+      .logo-img {
+        border-right: none;
+        padding-right: 0;
+        border-bottom: 1px solid #aaa;
+        padding-bottom: 0.8rem;
+      }
+      .hero p {
+        font-size: 1.8rem;
+      }
+      .container {
+        padding: 0 1.3rem;
+      }
+      .form-container {
+        padding: 2rem 1.5rem;
+      }
+      .section-title {
+        font-size: 2rem;
+      }
+      .theme-toggle {
+        margin-left: 0;
+        margin-top: 0.5rem;
+      }
+    }
+
+    @media (max-width: 580px) {
+      .produtos-grid {
+        grid-template-columns: 1fr;
+      }
+      .preco-valor {
+        font-size: 1.3rem;
+      }
+      .logo-text h1 {
+        font-size: 2.2rem;
+        letter-spacing: 5px;
+      }
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    .hidden-img {
+      display: none;
+    }
+
+    button {
+      background: none;
+      border: none;
+    }
+
+    [aria-hidden="true"] {
+      user-select: none;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container header-grid">
+    <div class="logo-area">
+      <img class="logo-img" src="NITRASAC.png" alt="NITRASAC insígnia" id="logoBrand">
+      <div class="logo-text">
+        <h1>NITRASAC</h1>
+        <p>QUÍMICOS DE ALTA PUREZA</p>
+      </div>
+    </div>
+    <div style="display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; justify-content: center;">
+      <nav aria-label="Navegação principal">
+        <ul>
+          <li><a href="#inicio">Início</a></li>
+          <li><a href="#produtos">Produtos</a></li>
+          <li><a href="#pedido">Pedido</a></li>
+        </ul>
+      </nav>
+      <!-- Botão Tema Escuro (ícone sol/lua) -->
+      <button class="theme-toggle" id="darkModeToggle" aria-label="Alternar tema escuro">
+        <i class="fas fa-moon" id="themeIcon"></i>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- Hero Section -->
+  <section id="inicio" class="hero">
+    <div class="container">
+      <p>“Eu conheço um cara que vai te ajudar!”</p>
+      <div class="hero-sub">FORNECEDOR · GRAU PURO</div>
+      <div class="hero-icons">
+        <i class="fas fa-flask" aria-hidden="true"></i> <i class="fas fa-vial" aria-hidden="true"></i> <i class="fas fa-cube" aria-hidden="true"></i>
+      </div>
+    </div>
+  </section>
+
+  <!-- Produtos -->
+  <section id="produtos">
+    <div class="container">
+      <h2 class="section-title">Nossos Químicos</h2>
+      <div class="produtos-grid">
+        <!-- Pólvora Negra -->
+        <div class="produto-card">
+          <div class="produto-imagem">
+            <img class="product-img" data-product="polvora" src="polvoranegra.png" alt="Pólvora Negra - alta pureza">
+          </div>
+          <h3>Pólvora Negra</h3>
+          <div class="desc">Moagem fina, alto poder energético, pureza controlada</div>
+          <div class="preco-simbolo">Pote de 145g</div>
+          <!-- ESPAÇO PARA PREÇO (adicionado sem modificar texto base) -->
+          <div class="preco-valor">R$ 15,00</div>
+          <button class="btn-comprar" data-produto="Pólvora Negra">Adquirir</button>
+        </div>
+        <!-- Nitrato de Potássio -->
+        <div class="produto-card">
+          <div class="produto-imagem">
+            <img class="product-img" data-product="nitrato" src="nitratodepotássio.png" alt="Nitrato de Potássio cristalino">
+          </div>
+          <h3>Nitrato De Potássio</h3>
+          <div class="desc">Cristal branco, pureza 99,9%, grau técnico superior</div>
+          <div class="preco-simbolo">Pote de 145g</div>
+          <div class="preco-valor">R$ 5,00</div>
+          <button class="btn-comprar" data-produto="Nitrato De Potássio">Adquirir</button>
+        </div>
+        <!-- Enxofre -->
+        <div class="produto-card">
+          <div class="produto-imagem">
+            <img class="product-img" data-product="enxofre" src="enxofre.png" alt="Enxofre em pó refinado">
+          </div>
+          <h3>Enxofre</h3>
+          <div class="desc">Pó ultrafino de alto teor</div>
+          <div class="preco-simbolo">Pote de 145g</div>
+          <div class="preco-valor">R$ 4,00</div>
+          <button class="btn-comprar" data-produto="Enxofre">Adquirir</button>
+        </div>
+      </div>
+      <div class="imperial-note">✦  Não me responsabiliso por suas ações  ✦</div>
+    </div>
+  </section>
+
+  <!-- Formulário de Pedido -->
+  <section id="pedido">
+    <div class="container">
+      <h2 class="section-title">Solicitar Pedido</h2>
+      <div class="form-container">
+        <form id="form-pedido-nitrasac" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="nome"><i class="far fa-user" aria-hidden="true"></i> Nome completo</label>
+              <input type="text" id="nome" name="nome" required placeholder="Ex.: Alistair Mendes">
+            </div>
+            <div class="form-group">
+              <label for="telefone"><i class="fas fa-phone-alt" aria-hidden="true"></i> Telefone / Contato</label>
+              <input type="tel" id="telefone" name="telefone" required placeholder="(11) 99999-9999">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="email"><i class="far fa-envelope" aria-hidden="true"></i> E-mail comercial</label>
+              <input type="email" id="email" name="email" required placeholder="contato@exemplo.com">
+            </div>
+            <div class="form-group">
+              <label for="produtoSelect"><i class="fas fa-tag" aria-hidden="true"></i> Produto desejado</label>
+              <select id="produtoSelect" name="produto" required>
+                <option value="" disabled selected>— Selecione o composto —</option>
+                <option value="Pólvora Negra">Pólvora Negra</option>
+                <option value="Nitrato De Potássio">Nitrato De Potássio</option>
+                <option value="Enxofre">Enxofre</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group full-width">
+              <label for="endereco"><i class="fas fa-map-pin" aria-hidden="true"></i> Endereço para entrega</label>
+              <input type="text" id="endereco" name="endereco" required placeholder="Rua, número, bairro, cidade, CEP">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group full-width">
+              <label for="mensagem"><i class="far fa-comment-dots" aria-hidden="true"></i> Observações / Quantidade</label>
+              <textarea id="mensagem" name="mensagem" placeholder="Ex: necessidade de 2 unidades, prazo de entrega..."></textarea>
+            </div>
+          </div>
+          <button type="submit" class="btn-enviar" id="submitBtn">
+            <i class="fas fa-paper-plane" aria-hidden="true"></i> Enviar Pedido
+          </button>
+          <div id="feedback" class="mensagem-feedback" role="status"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <p>NITRASAC · COMÉRCIO DE QUÍMICOS </p>
+    <p style="margin-top: 0.5rem; font-size: 0.8rem;">ATENDIMENTO REGIONAL · PEDIDOS VIA FORMULÁRIO</p>
+    <p style="margin-top: 1.2rem; font-size: 0.7rem; letter-spacing: 3px;">© 2026 — DIREITOS RESERVADOS</p>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+<script>
+  (function() {
+    // ==================== DARK MODE TOGGLE ====================
+    const darkToggle = document.getElementById('darkModeToggle');
+    const themeIcon = document.getElementById('themeIcon');
+    const body = document.body;
+    
+    // Verifica preferência salva
+    const savedTheme = localStorage.getItem('nitrasac-theme');
+    if (savedTheme === 'dark') {
+      body.classList.add('dark-mode');
+      themeIcon.classList.remove('fa-moon');
+      themeIcon.classList.add('fa-sun');
+    } else {
+      body.classList.remove('dark-mode');
+      themeIcon.classList.remove('fa-sun');
+      themeIcon.classList.add('fa-moon');
+    }
+    
+    darkToggle.addEventListener('click', () => {
+      body.classList.toggle('dark-mode');
+      const isDark = body.classList.contains('dark-mode');
+      if (isDark) {
+        themeIcon.classList.remove('fa-moon');
+        themeIcon.classList.add('fa-sun');
+        localStorage.setItem('nitrasac-theme', 'dark');
+      } else {
+        themeIcon.classList.remove('fa-sun');
+        themeIcon.classList.add('fa-moon');
+        localStorage.setItem('nitrasac-theme', 'light');
+      }
+    });
+
+    // -------------------- IMAGE ERROR HANDLING (professional fallback, no emojis) --------------------
+    const createFallback = (imgElement) => {
+      if (imgElement.parentNode.querySelector('.img-fallback')) return;
+      const container = imgElement.parentElement;
+      imgElement.style.display = 'none';
+      
+      let iconClass = 'fa-flask';
+      let fallbackLabel = 'QUÍMICO';
+      const altLower = (imgElement.alt || '').toLowerCase();
+      if (altLower.includes('pólvora') || altLower.includes('negra')) {
+        iconClass = 'fa-fire';
+        fallbackLabel = 'PÓLVORA NEGRA';
+      } else if (altLower.includes('nitrato') || altLower.includes('potássio')) {
+        iconClass = 'fa-cube';
+        fallbackLabel = 'NITRATO K';
+      } else if (altLower.includes('enxofre')) {
+        iconClass = 'fa-leaf';
+        fallbackLabel = 'ENXOFRE';
+      }
+      
+      const fallbackDiv = document.createElement('div');
+      fallbackDiv.className = 'img-fallback';
+      fallbackDiv.innerHTML = `<i class="fas ${iconClass}" aria-hidden="true"></i><span>${fallbackLabel}</span>`;
+      container.appendChild(fallbackDiv);
+    };
+
+    const handleProductImageError = (e) => {
+      const img = e.target;
+      if (img.dataset.fallbackDone === 'true') return;
+      img.dataset.fallbackDone = 'true';
+      createFallback(img);
+    };
+
+    const productImages = document.querySelectorAll('.produto-imagem img');
+    productImages.forEach(img => {
+      img.addEventListener('error', handleProductImageError);
+      if (img.complete && img.naturalWidth === 0) {
+        handleProductImageError({ target: img });
+      }
+    });
+
+    const logo = document.getElementById('logoBrand');
+    if (logo) {
+      logo.addEventListener('error', () => {
+        logo.style.display = 'none';
+      });
+    }
+
+    // -------------------- EMAILJS INIT --------------------
+    emailjs.init("x8x-uHw2C7qTGJLPM");
+    
+    const form = document.getElementById('form-pedido-nitrasac');
+    const feedbackDiv = document.getElementById('feedback');
+    const produtoSelect = document.getElementById('produtoSelect');
+    const submitBtn = document.getElementById('submitBtn');
+    let isSubmitting = false;
+
+    const comprarBtns = document.querySelectorAll('.btn-comprar');
+    comprarBtns.forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        const produtoValue = btn.getAttribute('data-produto');
+        if (produtoValue) {
+          for (let i = 0; i < produtoSelect.options.length; i++) {
+            if (produtoSelect.options[i].value === produtoValue) {
+              produtoSelect.selectedIndex = i;
+              break;
+            }
+          }
+        }
+        document.getElementById('pedido').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        produtoSelect.focus();
+      });
+    });
+
+    const setFeedback = (message, isError = false) => {
+      feedbackDiv.innerHTML = message;
+      feedbackDiv.style.color = isError ? '#c44' : '#2a7a2a';
+    };
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      if (isSubmitting) return;
+      
+      const nome = document.getElementById('nome').value.trim();
+      const telefone = document.getElementById('telefone').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const produto = produtoSelect.value;
+      const endereco = document.getElementById('endereco').value.trim();
+      
+      if (!nome || !telefone || !email || !produto || !endereco) {
+        setFeedback('Todos os campos obrigatórios devem ser preenchidos.', true);
+        return;
+      }
+      
+      if (!email.includes('@') || !email.includes('.')) {
+        setFeedback('Informe um e-mail válido.', true);
+        return;
+      }
+      
+      const templateParams = {
+        nome: nome,
+        telefone: telefone,
+        email: email,
+        produto: produto,
+        endereco: endereco,
+        mensagem: document.getElementById('mensagem').value.trim() || '(nenhuma observação adicional)'
+      };
+      
+      isSubmitting = true;
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = '<i class="fas fa-spinner fa-pulse" aria-hidden="true"></i> Enviando...';
+      setFeedback('Processando solicitação...', false);
+      
+      emailjs.send('service_mo2mbjm', 'template_za5pzei', templateParams)
+        .then((response) => {
+          console.log('EmailJS success', response.status);
+          setFeedback('Pedido enviado com sucesso! Nossa equipe retornará em breve.', false);
+          form.reset();
+          produtoSelect.selectedIndex = 0;
+          setTimeout(() => {
+            setFeedback('', false);
+          }, 5000);
+        })
+        .catch((error) => {
+          console.error('EmailJS error:', error);
+          setFeedback('Falha no envio. Verifique sua conexão ou tente novamente mais tarde.', true);
+        })
+        .finally(() => {
+          isSubmitting = false;
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = '<i class="fas fa-paper-plane" aria-hidden="true"></i> Enviar Pedido';
+        });
+    });
+  })();
+</script>
+<noscript>
+  <div style="background:#eae7de; text-align:center; padding:1rem; border-top:2px solid black;">JavaScript desabilitado: Para realizar pedidos, entre em contato via canais oficiais.</div>
+</noscript>
+</body>
+</html>
