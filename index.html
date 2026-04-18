@@ -5,7 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="description" content="NITRASAC - Comércio de Químicos de alta pureza. Fornecedor confiável de Pólvora Negra, Nitrato de Potássio e Enxofre.">
   <meta name="author" content="NITRASAC">
+  <meta name="theme-color" content="#0c0c0c">
   <title>NITRASAC · Comércio de Químicos</title>
+  
+  <!-- FAVICON (logo como ícone) -->
+  <link rel="icon" type="image/png" sizes="32x32" href="NITRASAC.png">
+  <link rel="apple-touch-icon" href="NITRASAC.png">
   
   <!-- Preconnect & Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -29,7 +34,7 @@
       --color-stone: #e9e7e2;
       --border-thick: 2px solid var(--color-dark);
       --shadow-heavy: 8px 8px 0 rgba(0, 0, 0, 0.08);
-      --transition-default: all 0.2s ease-out;
+      --transition-default: all 0.25s cubic-bezier(0.2, 0.9, 0.4, 1);
       
       /* light theme (default) */
       --bg-body: #fafaf8;
@@ -42,6 +47,7 @@
       --form-bg: #fefcf8;
       --input-bg: #fff;
       --shadow-color: rgba(0,0,0,0.08);
+      --accent-glow: rgba(0,0,0,0.02);
     }
 
     body.dark-mode {
@@ -55,9 +61,10 @@
       --form-bg: #242424;
       --input-bg: #2c2c2c;
       --shadow-color: rgba(255,255,255,0.03);
-      --color-pure-black: #f0f0f0; /* adjust for dark */
+      --color-pure-black: #f0f0f0;
       --color-dark: #e0e0e0;
       --color-charcoal: #2a2a2a;
+      --accent-glow: rgba(255,255,255,0.02);
     }
 
     body.dark-mode {
@@ -75,6 +82,8 @@
       min-height: 100vh;
       border-top: 5px solid var(--color-pure-black);
       border-bottom: 5px solid var(--color-pure-black);
+      opacity: 1;
+      transition: background-color 0.3s ease;
     }
 
     .container {
@@ -106,13 +115,28 @@
       height: 2px;
       background: var(--color-pure-black);
       margin: 1rem auto 0;
+      transition: width 0.3s;
     }
 
-    /* ---------- HEADER ---------- */
+    .section-title:hover::after {
+      width: 120px;
+    }
+
+    /* ---------- HEADER (sticky suave) ---------- */
     header {
       background: var(--header-bg);
       border-bottom: 1px solid var(--border-color);
       padding: 1.5rem 0 1rem;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(8px);
+      transition: padding 0.2s, box-shadow 0.2s;
+    }
+
+    body.dark-mode header {
+      background: rgba(30,30,30,0.85);
+      backdrop-filter: blur(10px);
     }
 
     .header-grid {
@@ -135,7 +159,12 @@
       filter: grayscale(1) contrast(1.2);
       border-right: 1px solid #aaa;
       padding-right: 1.5rem;
-      transition: filter 0.2s;
+      transition: filter 0.2s, transform 0.2s;
+    }
+
+    .logo-img:hover {
+      filter: grayscale(0.5) contrast(1.1);
+      transform: scale(1.02);
     }
 
     body.dark-mode .logo-img {
@@ -150,6 +179,7 @@
       text-transform: uppercase;
       color: var(--color-pure-black);
       line-height: 1;
+      text-shadow: 2px 2px 0 var(--shadow-color);
     }
 
     .logo-text p {
@@ -184,13 +214,30 @@
       padding-bottom: 6px;
       border-bottom: 2px solid transparent;
       transition: var(--transition-default);
+      position: relative;
     }
 
-    nav ul li a:hover {
-      border-bottom-color: var(--color-pure-black);
+    nav ul li a::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--color-pure-black);
+      transition: width 0.25s;
     }
 
-    /* ---------- DARK MODE TOGGLE BUTTON ---------- */
+    nav ul li a:hover::after,
+    nav ul li a.active::after {
+      width: 100%;
+    }
+
+    nav ul li a.active {
+      font-weight: 700;
+    }
+
+    /* ---------- DARK MODE TOGGLE ---------- */
     .theme-toggle {
       background: transparent;
       border: 1.5px solid var(--border-color);
@@ -205,12 +252,15 @@
       justify-content: center;
       transition: var(--transition-default);
       margin-left: 0.5rem;
+      position: relative;
+      overflow: hidden;
     }
 
     .theme-toggle:hover {
       background: var(--color-pure-black);
       color: var(--bg-body);
       border-color: var(--color-pure-black);
+      transform: rotate(5deg);
     }
 
     body.dark-mode .theme-toggle:hover {
@@ -226,6 +276,16 @@
       text-align: center;
       padding: 4rem 0;
       margin: 1rem 0 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: repeating-linear-gradient(45deg, transparent, transparent 2px, var(--accent-glow) 2px, var(--accent-glow) 8px);
+      pointer-events: none;
     }
 
     .hero p {
@@ -236,6 +296,7 @@
       font-weight: 500;
       letter-spacing: -0.3px;
       color: var(--text-primary);
+      animation: fadeUp 0.7s ease-out;
     }
 
     .hero-sub {
@@ -256,7 +317,7 @@
       opacity: 0.7;
     }
 
-    /* ---------- PRODUTOS GRID ---------- */
+    /* ---------- PRODUTOS GRID (com animação de entrada) ---------- */
     .produtos-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -268,15 +329,30 @@
       background: var(--card-bg);
       border: 2px solid var(--border-color);
       box-shadow: 8px 8px 0 var(--shadow-color);
-      transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+      transition: transform 0.25s, box-shadow 0.3s, border-color 0.2s;
       display: flex;
       flex-direction: column;
       text-align: center;
+      animation: cardReveal 0.6s cubic-bezier(0.15,0.85,0.3,1.05) backwards;
+    }
+
+    .produto-card:nth-child(1) { animation-delay: 0.1s; }
+    .produto-card:nth-child(2) { animation-delay: 0.2s; }
+    .produto-card:nth-child(3) { animation-delay: 0.3s; }
+
+    @keyframes cardReveal {
+      0% { opacity: 0; transform: translateY(18px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeUp {
+      0% { opacity: 0; transform: translateY(10px); }
+      100% { opacity: 1; transform: translateY(0); }
     }
 
     .produto-card:hover {
-      transform: translate(-4px, -4px);
-      box-shadow: 12px 12px 0 var(--shadow-color);
+      transform: translate(-6px, -6px);
+      box-shadow: 14px 14px 0 var(--shadow-color);
       border-color: var(--color-pure-black);
     }
 
@@ -300,15 +376,14 @@
       height: 100%;
       object-fit: cover;
       filter: grayscale(0.95) contrast(1.05);
-      transition: filter 0.3s, transform 0.4s;
+      transition: filter 0.4s, transform 0.5s;
     }
 
     .produto-card:hover .produto-imagem img {
-      filter: grayscale(0.7) contrast(1.1);
-      transform: scale(1.02);
+      filter: grayscale(0.6) contrast(1.15);
+      transform: scale(1.04);
     }
 
-    /* fallback elegante */
     .img-fallback {
       display: flex;
       flex-direction: column;
@@ -380,7 +455,6 @@
       color: var(--text-primary);
     }
 
-    /* NOVO: espaço para preço (não modifica texto base) */
     .preco-valor {
       font-family: 'Cinzel', serif;
       font-size: 1.5rem;
@@ -416,21 +490,40 @@
       width: 100%;
       margin-top: 0.5rem;
       background: var(--card-bg);
+      position: relative;
+      z-index: 1;
+    }
+
+    .btn-comprar::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; width: 0; height: 100%;
+      background: var(--color-pure-black);
+      transition: width 0.25s;
+      z-index: -1;
+    }
+
+    .btn-comprar:hover::before {
+      width: 100%;
     }
 
     .btn-comprar:hover {
-      background: var(--color-pure-black);
       color: var(--bg-body);
       border-color: var(--color-pure-black);
     }
 
-    /* ---------- FORMULÁRIO ---------- */
+    /* ---------- FORMULÁRIO (com foco elegante) ---------- */
     .form-container {
       background: var(--form-bg);
       border: 2px double var(--border-color);
       padding: 3rem 3.2rem;
       box-shadow: 5px 5px 0 var(--shadow-color);
       margin-top: 1rem;
+      transition: box-shadow 0.3s;
+    }
+
+    .form-container:focus-within {
+      box-shadow: 8px 8px 0 var(--shadow-color);
     }
 
     .form-row {
@@ -467,14 +560,15 @@
       font-size: 1.1rem;
       border-radius: 0;
       outline: none;
-      transition: border 0.15s, box-shadow 0.15s;
+      transition: border 0.15s, box-shadow 0.2s, background 0.2s;
       color: var(--text-primary);
     }
 
     input:focus, select:focus, textarea:focus {
       border-width: 2px;
       border-color: var(--color-pure-black);
-      box-shadow: 3px 3px 0 var(--shadow-color);
+      box-shadow: 4px 4px 0 var(--shadow-color);
+      background: var(--input-bg);
     }
 
     textarea {
@@ -500,12 +594,15 @@
       align-items: center;
       justify-content: center;
       gap: 12px;
+      position: relative;
+      overflow: hidden;
     }
 
     .btn-enviar:hover:not(:disabled) {
       background: var(--card-bg);
       color: var(--color-pure-black);
-      box-shadow: 4px 4px 0 var(--shadow-color);
+      box-shadow: 6px 6px 0 var(--shadow-color);
+      letter-spacing: 6px;
     }
 
     .btn-enviar:disabled {
@@ -522,6 +619,7 @@
       font-size: 1rem;
       letter-spacing: 0.5px;
       color: var(--text-primary);
+      transition: color 0.2s;
     }
 
     /* ---------- FOOTER ---------- */
@@ -540,11 +638,6 @@
       color: var(--text-primary);
     }
 
-    footer p:first-child {
-      font-weight: 700;
-      margin-bottom: 0.6rem;
-    }
-
     .imperial-note {
       font-family: 'Cinzel', serif;
       font-size: 0.8rem;
@@ -555,7 +648,42 @@
       color: var(--text-primary);
     }
 
-    /* ---------- RESPONSIVE (mobile aprimorado) ---------- */
+    /* ---------- BOTÃO VOLTAR AO TOPO (novo) ---------- */
+    .back-to-top {
+      position: fixed;
+      bottom: 2.5rem;
+      right: 2rem;
+      background: var(--card-bg);
+      border: 2px solid var(--color-pure-black);
+      color: var(--color-pure-black);
+      width: 52px;
+      height: 52px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      cursor: pointer;
+      box-shadow: 4px 4px 0 var(--shadow-color);
+      transition: transform 0.2s, background 0.2s, box-shadow 0.2s, opacity 0.3s;
+      opacity: 0;
+      visibility: hidden;
+      z-index: 99;
+      backdrop-filter: blur(4px);
+    }
+
+    .back-to-top.visible {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .back-to-top:hover {
+      transform: translate(-3px, -3px);
+      box-shadow: 7px 7px 0 var(--shadow-color);
+      background: var(--color-pure-black);
+      color: var(--bg-body);
+    }
+
+    /* ---------- RESPONSIVE ---------- */
     @media (max-width: 950px) {
       .produtos-grid {
         grid-template-columns: repeat(2, 1fr);
@@ -604,22 +732,19 @@
       .section-title {
         font-size: 2rem;
       }
-      .theme-toggle {
-        margin-left: 0;
-        margin-top: 0.5rem;
-      }
     }
 
     @media (max-width: 580px) {
       .produtos-grid {
         grid-template-columns: 1fr;
       }
-      .preco-valor {
-        font-size: 1.3rem;
-      }
       .logo-text h1 {
         font-size: 2.2rem;
         letter-spacing: 5px;
+      }
+      .back-to-top {
+        bottom: 1.5rem;
+        right: 1.2rem;
       }
     }
 
@@ -627,17 +752,9 @@
       scroll-behavior: smooth;
     }
 
-    .hidden-img {
-      display: none;
-    }
-
     button {
       background: none;
       border: none;
-    }
-
-    [aria-hidden="true"] {
-      user-select: none;
     }
   </style>
 </head>
@@ -655,12 +772,11 @@
     <div style="display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; justify-content: center;">
       <nav aria-label="Navegação principal">
         <ul>
-          <li><a href="#inicio">Início</a></li>
-          <li><a href="#produtos">Produtos</a></li>
-          <li><a href="#pedido">Pedido</a></li>
+          <li><a href="#inicio" class="nav-link">Início</a></li>
+          <li><a href="#produtos" class="nav-link">Produtos</a></li>
+          <li><a href="#pedido" class="nav-link">Pedido</a></li>
         </ul>
       </nav>
-      <!-- Botão Tema Escuro (ícone sol/lua) -->
       <button class="theme-toggle" id="darkModeToggle" aria-label="Alternar tema escuro">
         <i class="fas fa-moon" id="themeIcon"></i>
       </button>
@@ -669,7 +785,6 @@
 </header>
 
 <main>
-  <!-- Hero Section -->
   <section id="inicio" class="hero">
     <div class="container">
       <p>“Eu conheço um cara que vai te ajudar!”</p>
@@ -680,7 +795,6 @@
     </div>
   </section>
 
-  <!-- Produtos -->
   <section id="produtos">
     <div class="container">
       <h2 class="section-title">Nossos Químicos</h2>
@@ -693,7 +807,6 @@
           <h3>Pólvora Negra</h3>
           <div class="desc">Moagem fina, alto poder energético, pureza controlada</div>
           <div class="preco-simbolo">Pote de 145g</div>
-          <!-- ESPAÇO PARA PREÇO (adicionado sem modificar texto base) -->
           <div class="preco-valor">R$ 15,00</div>
           <button class="btn-comprar" data-produto="Pólvora Negra">Adquirir</button>
         </div>
@@ -724,7 +837,6 @@
     </div>
   </section>
 
-  <!-- Formulário de Pedido -->
   <section id="pedido">
     <div class="container">
       <h2 class="section-title">Solicitar Pedido</h2>
@@ -785,15 +897,24 @@
   </div>
 </footer>
 
+<!-- Botão voltar ao topo (novo) -->
+<div class="back-to-top" id="backToTop" aria-label="Voltar ao topo">
+  <i class="fas fa-arrow-up"></i>
+</div>
+
+<!-- Scripts -->
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+<!-- Canvas Confetti para celebração (aprimoramento) -->
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1"></script>
 <script>
   (function() {
-    // ==================== DARK MODE TOGGLE ====================
+    "use strict";
+
+    // ---------- DARK MODE ----------
     const darkToggle = document.getElementById('darkModeToggle');
     const themeIcon = document.getElementById('themeIcon');
     const body = document.body;
     
-    // Verifica preferência salva
     const savedTheme = localStorage.getItem('nitrasac-theme');
     if (savedTheme === 'dark') {
       body.classList.add('dark-mode');
@@ -808,37 +929,26 @@
     darkToggle.addEventListener('click', () => {
       body.classList.toggle('dark-mode');
       const isDark = body.classList.contains('dark-mode');
-      if (isDark) {
-        themeIcon.classList.remove('fa-moon');
-        themeIcon.classList.add('fa-sun');
-        localStorage.setItem('nitrasac-theme', 'dark');
-      } else {
-        themeIcon.classList.remove('fa-sun');
-        themeIcon.classList.add('fa-moon');
-        localStorage.setItem('nitrasac-theme', 'light');
-      }
+      themeIcon.classList.toggle('fa-moon', !isDark);
+      themeIcon.classList.toggle('fa-sun', isDark);
+      localStorage.setItem('nitrasac-theme', isDark ? 'dark' : 'light');
     });
 
-    // -------------------- IMAGE ERROR HANDLING (professional fallback, no emojis) --------------------
+    // ---------- IMAGE FALLBACK ----------
     const createFallback = (imgElement) => {
       if (imgElement.parentNode.querySelector('.img-fallback')) return;
       const container = imgElement.parentElement;
       imgElement.style.display = 'none';
-      
       let iconClass = 'fa-flask';
       let fallbackLabel = 'QUÍMICO';
       const altLower = (imgElement.alt || '').toLowerCase();
       if (altLower.includes('pólvora') || altLower.includes('negra')) {
-        iconClass = 'fa-fire';
-        fallbackLabel = 'PÓLVORA NEGRA';
+        iconClass = 'fa-fire'; fallbackLabel = 'PÓLVORA NEGRA';
       } else if (altLower.includes('nitrato') || altLower.includes('potássio')) {
-        iconClass = 'fa-cube';
-        fallbackLabel = 'NITRATO K';
+        iconClass = 'fa-cube'; fallbackLabel = 'NITRATO K';
       } else if (altLower.includes('enxofre')) {
-        iconClass = 'fa-leaf';
-        fallbackLabel = 'ENXOFRE';
+        iconClass = 'fa-leaf'; fallbackLabel = 'ENXOFRE';
       }
-      
       const fallbackDiv = document.createElement('div');
       fallbackDiv.className = 'img-fallback';
       fallbackDiv.innerHTML = `<i class="fas ${iconClass}" aria-hidden="true"></i><span>${fallbackLabel}</span>`;
@@ -852,32 +962,26 @@
       createFallback(img);
     };
 
-    const productImages = document.querySelectorAll('.produto-imagem img');
-    productImages.forEach(img => {
+    document.querySelectorAll('.produto-imagem img').forEach(img => {
       img.addEventListener('error', handleProductImageError);
-      if (img.complete && img.naturalWidth === 0) {
-        handleProductImageError({ target: img });
-      }
+      if (img.complete && img.naturalWidth === 0) handleProductImageError({ target: img });
     });
 
     const logo = document.getElementById('logoBrand');
     if (logo) {
-      logo.addEventListener('error', () => {
-        logo.style.display = 'none';
-      });
+      logo.addEventListener('error', () => { logo.style.display = 'none'; });
     }
 
-    // -------------------- EMAILJS INIT --------------------
+    // ---------- EMAILJS ----------
     emailjs.init("x8x-uHw2C7qTGJLPM");
-    
     const form = document.getElementById('form-pedido-nitrasac');
     const feedbackDiv = document.getElementById('feedback');
     const produtoSelect = document.getElementById('produtoSelect');
     const submitBtn = document.getElementById('submitBtn');
     let isSubmitting = false;
 
-    const comprarBtns = document.querySelectorAll('.btn-comprar');
-    comprarBtns.forEach(btn => {
+    // Botões "Adquirir" preenchem select
+    document.querySelectorAll('.btn-comprar').forEach(btn => {
       btn.addEventListener('click', (e) => {
         e.preventDefault();
         const produtoValue = btn.getAttribute('data-produto');
@@ -913,24 +1017,19 @@
         setFeedback('Todos os campos obrigatórios devem ser preenchidos.', true);
         return;
       }
-      
       if (!email.includes('@') || !email.includes('.')) {
         setFeedback('Informe um e-mail válido.', true);
         return;
       }
       
       const templateParams = {
-        nome: nome,
-        telefone: telefone,
-        email: email,
-        produto: produto,
-        endereco: endereco,
+        nome, telefone, email, produto, endereco,
         mensagem: document.getElementById('mensagem').value.trim() || '(nenhuma observação adicional)'
       };
       
       isSubmitting = true;
       submitBtn.disabled = true;
-      submitBtn.innerHTML = '<i class="fas fa-spinner fa-pulse" aria-hidden="true"></i> Enviando...';
+      submitBtn.innerHTML = '<i class="fas fa-spinner fa-pulse"></i> Enviando...';
       setFeedback('Processando solicitação...', false);
       
       emailjs.send('service_mo2mbjm', 'template_za5pzei', templateParams)
@@ -939,20 +1038,74 @@
           setFeedback('Pedido enviado com sucesso! Nossa equipe retornará em breve.', false);
           form.reset();
           produtoSelect.selectedIndex = 0;
-          setTimeout(() => {
-            setFeedback('', false);
-          }, 5000);
+          
+          // 🎉 CONFETTI DE SUCESSO (aprimoramento)
+          confetti({ particleCount: 120, spread: 80, origin: { y: 0.6 } });
+          confetti({ particleCount: 80, spread: 100, origin: { y: 0.6, x: 0.3 }, colors: ['#0c0c0c', '#d4af37'] });
+          confetti({ particleCount: 80, spread: 100, origin: { y: 0.6, x: 0.7 }, colors: ['#1f1f1f', '#b8860b'] });
+          
+          setTimeout(() => setFeedback('', false), 5000);
         })
         .catch((error) => {
           console.error('EmailJS error:', error);
-          setFeedback('Falha no envio. Verifique sua conexão ou tente novamente mais tarde.', true);
+          setFeedback('Falha no envio. Verifique sua conexão ou tente novamente.', true);
         })
         .finally(() => {
           isSubmitting = false;
           submitBtn.disabled = false;
-          submitBtn.innerHTML = '<i class="fas fa-paper-plane" aria-hidden="true"></i> Enviar Pedido';
+          submitBtn.innerHTML = '<i class="fas fa-paper-plane"></i> Enviar Pedido';
         });
     });
+
+    // ---------- SCROLL SPY (destaque no menu) ----------
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-link');
+    
+    function activateNavOnScroll() {
+      let current = '';
+      const scrollPos = window.scrollY + 120;
+      sections.forEach(section => {
+        const sectionTop = section.offsetTop;
+        const sectionBottom = sectionTop + section.offsetHeight;
+        if (scrollPos >= sectionTop && scrollPos < sectionBottom) {
+          current = section.getAttribute('id');
+        }
+      });
+      navLinks.forEach(link => {
+        link.classList.remove('active');
+        if (link.getAttribute('href') === `#${current}`) {
+          link.classList.add('active');
+        }
+      });
+    }
+    window.addEventListener('scroll', activateNavOnScroll);
+    window.addEventListener('load', activateNavOnScroll);
+
+    // ---------- BOTÃO VOLTAR AO TOPO (com visibilidade) ----------
+    const backBtn = document.getElementById('backToTop');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 400) {
+        backBtn.classList.add('visible');
+      } else {
+        backBtn.classList.remove('visible');
+      }
+    });
+    backBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // Pequeno toque: animação sutil no header ao rolar
+    const header = document.querySelector('header');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 20) {
+        header.style.padding = '0.8rem 0';
+        header.style.boxShadow = '0 4px 12px var(--shadow-color)';
+      } else {
+        header.style.padding = '1.5rem 0 1rem';
+        header.style.boxShadow = 'none';
+      }
+    });
+
   })();
 </script>
 <noscript>
